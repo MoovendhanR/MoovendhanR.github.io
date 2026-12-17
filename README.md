@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# Moovendhan R — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A personal portfolio for Moovendhan R, a Full-Stack Engineer focused on fintech, payments, browser automation, and AI agents.
+
+Live site: [https://moovendhanr.github.io](https://moovendhanr.github.io)
+
+## Experience
+
+The site offers two views:
+
+- **3D journey** — the default experience on browsers with WebGL support. It presents the portfolio as a scroll-driven ride with chapter navigation, optional sound, and automatic/high/low graphics quality modes.
+- **Classic portfolio** — a responsive React site with about, experience, skills, projects, testimonials, and contact sections. Open `?view=classic` or use the **Classic view** link from the journey.
+
+The 3D journey automatically falls back to the classic portfolio when WebGL is unavailable.
+
+## Features
+
+- Scroll-driven Three.js journey with chapter-based navigation
+- Adaptive graphics quality and optional ambient sound
+- Responsive classic portfolio layout
+- Work experience and technical skills
+- Featured project and testimonial sections
+- Resume download
+- EmailJS-powered contact form
+- GitHub Pages deployment
+
+## Tech Stack
+
+- React 18
+- Create React App
+- Three.js
+- Swiper
+- React Icons
+- EmailJS
+- gh-pages
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Run Locally
+
+```bash
+npm start
+```
+
+The development server runs at `http://localhost:3000`.
+
+To open the classic portfolio directly:
+
+```text
+http://localhost:3000/?view=classic
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+| Script | Description |
+| --- | --- |
+| `npm start` | Run the app in development mode |
+| `npm test` | Run tests in interactive watch mode |
+| `npm run build` | Create an optimized production build in `build/` |
+| `npm run deploy` | Build and deploy `build/` to GitHub Pages |
+| `npm run eject` | Eject Create React App configuration (irreversible) |
 
-### `npm start`
+## Deployment
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The project is configured for GitHub Pages through the `homepage` field in `package.json`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm run deploy
+```
 
-### `npm test`
+This runs the production build and publishes the `build/` directory to the `gh-pages` branch.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project Structure
 
-### `npm run build`
+```text
+src/
+├── App.jsx                 # Chooses the 3D journey or classic portfolio
+├── components/
+│   ├── header/
+│   ├── intro/
+│   ├── work/
+│   ├── experience/
+│   ├── portfolio/
+│   ├── testimonials/
+│   ├── contact/
+│   └── footer/
+├── journey/
+│   ├── Journey.jsx         # Scroll-driven 3D experience
+│   ├── chapters.js         # Journey content and links
+│   ├── world.js            # Three.js scene and animation
+│   └── sound.js            # Optional journey audio
+└── assets/                 # Images and resume
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Browser Support
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The classic portfolio works without WebGL. The 3D journey requires a browser with WebGL support; unsupported devices automatically use the classic view.
