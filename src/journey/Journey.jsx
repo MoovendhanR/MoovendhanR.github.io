@@ -48,6 +48,14 @@ const Journey = () => {
   }, [showIntro]);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowIntro(true);
+      document.querySelector('.journey__boot')?.remove();
+    }, 1900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     let world;
     let frame;
     let disposed = false;
