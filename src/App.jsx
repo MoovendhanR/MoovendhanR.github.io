@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Contact from './components/contact/Contact';
 import Experience from './components/experience/Experience';
 import Footer from './components/footer/Footer';
@@ -23,6 +23,10 @@ const supportsWebGL = () => {
 const showJourney = new URLSearchParams(window.location.search).get('view') !== 'classic' && supportsWebGL();
 
 const App = () => {
+  useEffect(() => {
+    if (!showJourney) document.querySelector('.journey__boot')?.remove();
+  }, []);
+
   if (showJourney) return <Journey />;
 
   return (
