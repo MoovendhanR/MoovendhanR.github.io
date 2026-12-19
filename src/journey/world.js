@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { chapters, signs } from './chapters';
+import { chapters, getSignFocus, signs } from './chapters';
 
 // The road runs from z = 0 towards negative z, split into one equal stretch per chapter.
 const CHAPTER_COUNT = chapters.length;
