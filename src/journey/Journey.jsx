@@ -81,8 +81,9 @@ const Journey = () => {
         if (i === 0 && d < 0) d = 0;
         if (i === COUNT - 1 && d > 0) d = 0;
         const opacity = clamp01((1 - Math.abs(d)) * 2.4);
+        const zoom = 1 + clamp01(1 - Math.abs(d)) * 0.08;
         el.style.opacity = opacity;
-        el.style.transform = `translateY(${d * -28}px)`;
+        el.style.transform = `translateY(${d * -28}px) scale(${zoom})`;
         el.style.visibility = opacity > 0.01 ? 'visible' : 'hidden';
         el.style.pointerEvents = opacity > 0.6 ? 'auto' : 'none';
       });
