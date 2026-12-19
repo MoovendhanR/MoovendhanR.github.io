@@ -583,6 +583,32 @@ export function createWorld(canvas, { lowPower }) {
   Object.values(vehicles).forEach((v) => vehicleRoot.add(v));
   scene.add(vehicleRoot);
 
+  // ---------- Destination flight ----------
+  const flight = new THREE.Group();
+  const flightMaterial = track(new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    emissive: 0x77736b,
+    emissiveIntensity: 0.9,
+  }));
+  const flightDarkMaterial = track(new THREE.MeshLambertMaterial({
+    color: 0x25303d,
+    emissive: 0x101722,
+    emissiveIntensity: 0.5,
+  }));
+  const flightBody = new THREE.Mesh(track(new THREE.CapsuleGeometry(0.58, 5.2, 8, 12)), flightMaterial);
+  flightBody.rotation.x = Math.PI / 2;
+  const flightWings = new THREE.Mesh(track(new THREE.BoxGeometry(8.8, 0.16, 1.7)), flightMaterial);
+  flightWings.position.z = -0.1;
+  const flightTail = new THREE.Mesh(track(new THREE.BoxGeometry(2.7, 0.14, 1.2)), flightMaterial);
+  flightTail.position.set(0, 0.68, -2.5);
+  const flightCockpit = new THREE.Mesh(track(new THREE.BoxGeometry(1.15, 0.42, 0.8)), flightDarkMaterial);
+  flightCockpit.position.set(0, 0.42, 1.15);
+  const propeller = new THREE.Mesh(track(new THREE.BoxGeometry(3.2, 0.1, 0.24)), flightDarkMaterial);
+  propeller.position.z = 3.35;
+  flight.add(flightBody, flightWings, flightTail, flightCockpit, propeller);
+  flight.visible = false;
+  scene.add(flight);
+
   const headlight = new THREE.SpotLight(0xfff1d0, 0, 45, 0.5, 0.6, 1.2);
   vehicleRoot.add(headlight);
   headlight.position.set(0, 1.1, -0.7);
