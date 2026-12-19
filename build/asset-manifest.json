@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.ba04aa91.css",
-    "main.js": "/static/js/main.74a4fae0.js",
+    "main.css": "/static/css/main.0f871709.css",
+    "main.js": "/static/js/main.f1dfa0eb.js",
     "static/media/mariott.png": "/static/media/mariott.8d697828642feff3c2a0.png",
     "static/media/anthropology.png": "/static/media/anthropology.0b3652d01f0fc2d13360.png",
     "static/media/snapdeal.png": "/static/media/snapdeal.bb9a86586c557a3e685e.png",
@@ -9,10 +9,12 @@
     "static/media/moovendhan-profile.png": "/static/media/moovendhan-profile.97b405dc65b119fc13df.png",
     "static/media/nordstrom.png": "/static/media/nordstrom.7ca5005f59155f5f0e47.png",
     "static/media/sephora.png": "/static/media/sephora.7ac71345d76d6da85ff0.png",
-    "index.html": "/index.html"
+    "index.html": "/index.html",
+    "main.0f871709.css.map": "/static/css/main.0f871709.css.map",
+    "main.f1dfa0eb.js.map": "/static/js/main.f1dfa0eb.js.map"
   },
   "entrypoints": [
-    "static/css/main.ba04aa91.css",
-    "static/js/main.74a4fae0.js"
+    "static/css/main.0f871709.css",
+    "static/js/main.f1dfa0eb.js"
   ]
 }
