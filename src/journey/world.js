@@ -696,8 +696,56 @@ export function createWorld(canvas, { lowPower }) {
     vehicleRoot.position.set(LANE_X + sway * 0.4, Math.sin(time * 9) * 0.015 * speed, camZ - VEHICLE_AHEAD);
     vehicleRoot.rotation.z = -sway * 0.12;
 
+    const flightProgress = smoothstep(clamp01((progress - 0.84) / 0.16));
+    flight.visible = progress > 0.86;
+    if (flight.visible) {
+      const startX = 58;
+      const startY = 34;
+      const startZ = camZ - 220;
+      const endX = 4;
+      const endY = 10;
+      const endZ = camZ - 35;
+      const arc = Math.sin(flightProgress * Math.PI);
+      flight.position.set(
+        startX + (endX - startX) * flightProgress,
+        startY + (endY - startY) * flightProgress + arc * 9,
+        startZ + (endZ - startZ) * flightProgress,
+      );
+      flight.rotation.set(
+        -0.16 + Math.sin(time * 2.2) * 0.025,
+        -0.68 + flightProgress * 0.68,
+        -0.42 + flightProgress * 0.42,
+      );
+      flight.scale.setScalar(1.15 + flightProgress * 0.75);
+      propeller.rotation.z -= dt * 34;
+    }
+
     camera.position.set(LANE_X + sway * 0.3, CAMERA_HEIGHT + Math.sin(time * 1.3) * 0.04, camZ);
-    camera.lookAt(LANE_X * 0.6, 1.3, camZ - 40);
+    let lookX = LANE_X * 0.6;
+    let lookY = 1.3;
+    let lookZ = camZ - 40;
+    let flightFocus = 0;
+    if (focus.sign) {
+      const signZ = zAt(C[focus.sign.chapter], focus.sign.at);
+      const signX = focus.sign.style === 'neon'
+        ? 0
+        : focus.sign.side * (ROAD_HALF_WIDTH + (focus.sign.style === 'milestone' ? 1.2 : 6));
+      const signY = focus.sign.style === 'neon'
+        ? 8.6
+        : focus.sign.style === 'milestone' ? 0.68 : 6.2;
+      lookX += (signX - lookX) * focusStrength;
+      lookY += (signY - lookY) * focusStrength;
+      lookZ += (signZ - lookZ) * focusStrength;
+    }
+    if (flight.visible) {
+      flightFocus = smoothstep(clamp01((progress - 0.92) / 0.08));
+      lookX += (flight.position.x - lookX) * flightFocus * 0.55;
+      lookY += (flight.position.y - lookY) * flightFocus * 0.55;
+      lookZ += (flight.position.z - lookZ) * flightFocus * 0.55;
+    }
+    camera.lookAt(lookX, lookY, lookZ);
+    camera.fov = (viewport.width < 700 ? 72 : 62) - focusStrength * 10 - flightFocus * 8;
+    camera.updateProjectionMatrix();
 
     sky.position.copy(camera.position);
     stars.position.copy(camera.position);
