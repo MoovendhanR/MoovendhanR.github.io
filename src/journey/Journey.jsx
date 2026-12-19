@@ -29,7 +29,7 @@ const Journey = () => {
   const worldRef = useRef(null);
   const soundRef = useRef(null);
   const [active, setActive] = useState(0);
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [gfxMode, setGfxMode] = useState(readSavedGfx);
   // In auto mode this drops to 'low' if frames are slow.
