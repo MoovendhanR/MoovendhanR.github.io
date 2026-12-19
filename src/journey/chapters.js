@@ -140,3 +140,21 @@ export const signs = [
   { chapter: 'finright', at: 0.95, side: -1, style: 'neon', lines: ['1,600+ COMMITS'], color: '#4db5ff' },
   { chapter: 'contact', at: 0.45, side: 1, style: 'board', lines: ['OPEN TO WORK', 'Full-Stack · Backend'] },
 ];
+
+const chapterIndexById = Object.fromEntries(chapters.map((chapter, index) => [chapter.id, index]));
+export const signFocuses = signs.map((sign) => ({
+  ...sign,
+  progress: (chapterIndexById[sign.chapter] + sign.at) / chapters.length,
+}));
+
+export const getSignFocus = (progress) => {
+  let focus = { strength: 0, sign: null };
+  signFocuses.forEach((sign) => {
+    const distance = progress - sign.progress;
+    const strength = distance <= 0
+      ? Math.min(1, Math.max(0, 1 + distance / 0.025))
+      : Math.min(1, Math.max(0, 1 - distance / 0.016));
+    if (strength > focus.strength) focus = { strength, sign };
+  });
+  return focus;
+};
