@@ -115,7 +115,9 @@ const Journey = () => {
       const frameMs = now - last;
       const dt = Math.min(0.05, frameMs / 1000);
       last = now;
-      current += (target - current) * Math.min(1, dt * 3.5);
+      const slowMotion = getSignFocus(current).strength;
+      const followSpeed = 3.5 * (1 - slowMotion * 0.9);
+      current += (target - current) * Math.min(1, dt * followSpeed);
       const { chapterIndex, speed, vehicle } = world.update(current, dt);
       if (soundRef.current) soundRef.current.update({ speed, progress: current, vehicle });
       watchFrameRate(frameMs);
