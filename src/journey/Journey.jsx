@@ -2,7 +2,7 @@ import './journey.css';
 
 import React, { useEffect, useRef, useState } from 'react';
 
-import { chapters, links, skills } from './chapters';
+import { chapters, getSignFocus, links, skills } from './chapters';
 import { createSound } from './sound';
 import { createWorld } from './world';
 
