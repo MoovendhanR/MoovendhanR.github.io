@@ -679,6 +679,9 @@ export function createWorld(canvas, { lowPower }) {
     const travelled = lastZ - camZ;
     lastZ = camZ;
 
+    const focus = getSignFocus(progress);
+    const focusStrength = focus.strength;
+
     const { chapterIndex } = applyTimeOfDay(progress);
     const vehicleKey = chapters[chapterIndex].vehicle;
     Object.entries(vehicles).forEach(([key, group]) => {
